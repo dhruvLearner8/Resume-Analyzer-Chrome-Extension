@@ -3,7 +3,7 @@
 A Chrome Extension (Manifest V3) that scans job postings and analyzes your resume using the Gemini API. Get an ATS-style score, strengths, weaknesses, missing keywords, and improvement suggestions—all from the browser.
 
 ---
-## Live
+## Demo
 
 https://drive.google.com/file/d/1bYWB5tCE7-c2zL-ngPyklBysPiZPpy5a/view?usp=sharing
 
