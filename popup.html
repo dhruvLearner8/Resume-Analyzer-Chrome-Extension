@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATS Resume Scanner</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>ATS Resume Scanner</h1>
+      <p class="subtitle">Match your resume to the job</p>
+    </header>
+
+    <section class="upload-section">
+      <label for="resume-input" class="upload-label" id="upload-label">
+        <span class="upload-icon">📄</span>
+        <span id="upload-text">Choose resume (PDF or TXT)</span>
+      </label>
+      <input type="file" id="resume-input" accept=".pdf,.txt" hidden>
+      <p class="upload-feedback" id="upload-feedback" hidden></p>
+      <p class="upload-tip">Tip: Keep this popup open after choosing a file, then click Scan Job or Analyze.</p>
+    </section>
+
+    <section class="status-section" id="status-section">
+      <p class="status-line"><span class="status-label">Resume:</span> <span id="status-resume">None</span></p>
+      <p class="status-line"><span class="status-label">Job description:</span> <span id="status-job">None</span></p>
+    </section>
+
+    <section class="actions">
+      <button type="button" id="scan-job-btn" class="btn btn-secondary" disabled>Scan Job</button>
+      <button type="button" id="analyze-btn" class="btn btn-primary" disabled>Analyze</button>
+    </section>
+
+    <section class="progress-section" id="progress-section" hidden>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <p class="progress-text" id="progress-text">Processing...</p>
+    </section>
+
+    <section class="results-section" id="results-section" hidden>
+      <div class="score-card" id="score-card">
+        <span class="score-value" id="score-value">--</span>
+        <span class="score-label">ATS Score</span>
+      </div>
+      <div class="result-block">
+        <h3>Strengths</h3>
+        <ul id="strengths-list"></ul>
+      </div>
+      <div class="result-block">
+        <h3>Weaknesses</h3>
+        <ul id="weaknesses-list"></ul>
+      </div>
+      <div class="result-block">
+        <h3>Missing Keywords</h3>
+        <ul id="missing-keywords-list"></ul>
+      </div>
+      <div class="result-block">
+        <h3>Suggestions</h3>
+        <ul id="suggestions-list"></ul>
+      </div>
+    </section>
+
+    <section class="error-section" id="error-section" hidden>
+      <p class="error-text" id="error-text"></p>
+    </section>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

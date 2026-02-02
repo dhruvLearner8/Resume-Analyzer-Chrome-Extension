@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "ATS Resume Scanner",
+  "version": "1.0.0",
+  "description": "Scan job postings and analyze your resume with AI-powered ATS scoring.",
+  "permissions": ["activeTab", "storage", "scripting"],
+  "host_permissions": [
+    "<all_urls>",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ATS Resume Scanner"
+  }
+}
